@@ -1,0 +1,131 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'poppins', sans-serif;
+}
+body{
+    height: 100vh;
+    display: flex;
+    text-align: center;
+    font-family: sans-serif;
+    align-items: center;
+    justify-content: center;
+    background: url(./3_系统壁纸.jpg);
+    background-size: cover;
+    background-position: center;
+}
+.Container{
+    position: relative;
+    width: 400px;
+    background: white;
+    padding: 10px 30px;
+    margin: auto;
+}
+.cuserin , 
+.cuserin input{
+    height: 100%;
+    width: 100%;
+    border: 1px solid silver;
+    padding-left: 15px;
+    outline: none;
+    font-size: 19px;
+    margin: 25px 0;
+}
+.profilepop{
+    width: 400px;
+    background: #fff;
+    border-radius: 6px;
+    position: absolute;
+    /* bottom: 0; */
+    left: 50%;
+    transform: translate(-50%,-50%) scale(0.1);
+    text-align: center;
+    padding: 0 30px 30px;
+    color: #333;
+    visibility: hidden;
+    transition: transform 0.4s, top 0.4s;
+}
+.open-profilepop{
+    visibility: visible;
+    top: 80%;
+    transform: translate(-50%,-50%) scale(1);
+}
+.profilepop i{
+    width: 50%;
+    margin-top: -70px;
+    border-radius: 70%;
+    box-shadow: 0 2px 5px rgba(0, 0,  0, 0.2);
+}
+.profilepop h2 {
+    font-size: 30px;
+    font-weight: 500;
+    margin: 30px 0 10px;
+}
+.profilepop input{
+    padding: 18px;
+    outline: none;
+    border: none;
+    border-bottom: 1px solid black;
+    margin-top: 10px;
+    border-radius: 5px;
+    font-size: 20px;
+}
+.profilepop .bt {
+    width: 100%;
+    margin-top: 50px;
+    padding: 10px 0;
+    background: #6fd649;
+    color: #fff;
+    border: 0;
+    outline: none;
+    font-size: 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 5px 5px rgba(0, 0,  0, 0.2);
+}
+
+#storedImage{
+    position: relative;
+    border-radius: 50px;
+    height: 40px;
+    width: 40px;
+    left: -50%;
+}
+.profile p{
+    position: relative;
+    font-size: 14px;
+    font-weight: 600;
+    top: -40px;
+    left: -30%;
+}
+.profile #idme{
+    position: relative;
+    font-size: 14px;
+    top: -55px;
+    left: -32%;
+}
+.profile .icon{
+    background-color: aqua;
+    width: 60px;
+    height: 30px;
+    position: relative;
+    top: -110px;
+    left: 85%;
+    border-radius: 5px;
+}
+.profile .icon i{
+    position: relative;
+    left: -17px;
+    margin-top: 5px;
+    font-size: 17px;
+}
+.profile .icon h6{
+    position: relative;
+    left: 10px;
+    top: -20px;
+}
+.div1{
+    background-color: aqua;
+    padding: 20px;
+}

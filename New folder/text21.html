@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <style>
+    :root {
+      --primary: #0d47a1;
+      --secondary: #1976d2;
+      --bg: #eaf1fb;
+      --card: #ffffff;
+      --text: #222;
+      --muted: #777;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #6f97d6;
+      display: flex;
+      justify-content: center;
+      padding: 40px 0;
+    }
+
+    .phone {
+      width: 360px;
+      background: #f8fbff;
+      border-radius: 28px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.25);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    h2 {
+      margin: 12px 0;
+    }
+
+    /* ---------- HOME ---------- */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .banner {
+      background: linear-gradient(135deg, #0d47a1, #1976d2);
+      color: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin: 16px 0;
+    }
+
+    .banner button {
+      margin-top: 12px;
+      background: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .categories {
+      display: flex;
+      gap: 12px;
+      margin: 10px 0 20px;
+    }
+
+    .cat {
+      flex: 1;
+      background: var(--card);
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 12px;
+      box-shadow: 0 5px 12px rgba(0,0,0,.08);
+    }
+
+    .activity {
+      background: var(--card);
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      box-shadow: 0 5px 12px rgba(0,0,0,.08);
+    }
+
+    /* ---------- QUIZ ---------- */
+    .quiz-header {
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .question-box {
+      background: var(--card);
+      padding: 20px;
+      border-radius: var(--radius);
+      margin-top: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,.1);
+    }
+
+    .option {
+      padding: 14px;
+      border-radius: 10px;
+      border: 2px solid #e0e0e0;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+
+    .option.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .quiz-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .quiz-actions button {
+      padding: 10px 20px;
+      border: none;
+      background: var(--primary);
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* ---------- RESULT ---------- */
+    .result {
+      text-align: center;
+      padding: 30px 10px;
+    }
+
+    .circle {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: var(--primary);
+      margin: 20px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 26px;
+      font-weight: bold;
+      box-shadow: inset 0 0 0 12px #1976d2;
+    }
+
+    .result button {
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px;
+      border: none;
+      background: var(--primary);
+      color: white;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HOME SCREEN -->
+  <div class="phone" id="home">
+    <div class="header">
+      <strong>Rumi Aktar</strong>
+      <span>💎 160</span>
+    </div>
+
+    <div class="banner">
+      <h3>Test Your Knowledge</h3>
+      <p>Play quizzes and improve your skills</p>
+      <button onclick="goQuiz()">Play Now</button>
+    </div>
+
+    <h3>Categories</h3>
+    <div class="categories">
+      <div class="cat">HTML</div>
+      <div class="cat">JS</div>
+      <div class="cat">React</div>
+      <div class="cat">Python</div>
+    </div>
+
+    <h3>Recent Activity</h3>
+    <div class="circle" id="finalScore">0/0</div>
+
+    <div class="activity"><span>JavaScript</span><span>20/30</span></div>
+    <div class="activity"><span>React</span><span>25/30</span></div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="phone hidden" id="quiz">
+    <div class="quiz-header">HTML · Question 3/30</div>
+
+    <div class="question-box">
+<p><strong>Who is making the Web standards?</strong></p>
+
+<div class="option active">The World Wide Web Consortium</div>
+<div class="option">Microsoft</div>
+<div class="option">Mozilla</div>
+<div class="option">Google</div>
+<p id="question"></p>
+<div id="options"></div>
+<div class="quiz-header" id="quizHeader"></div>
+
+
+      <div class="quiz-actions">
+        <button onclick="goHome()">Previous</button>
+  <button onclick="nextQuestion()">Next</button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="phone hidden" id="result">
+    <div class="result">
+      <div class="circle">29/30</div>
+      <h2>Congratulations</h2>
+      <p>Great job, Rumi Aktar! You did it 🎉</p>
+
+      <button>Share</button>
+      <button onclick="goHome()">Back to Home</button>
+    </div>
+  </div>
+
+  <script>
+  /* ---------------- QUIZ DATA ---------------- */
+  const quizData = [
+    {
+      question: "Who is making the Web standards?",
+      options: [
+        "The World Wide Web Consortium",
+        "Microsoft",
+        "Mozilla",
+        "Google"
+      ],
+      correct: 0
+    },
+    {
+      question: "What does HTML stand for?",
+      options: [
+        "Hyper Trainer Marking Language",
+        "Hyper Text Markup Language",
+        "Hyper Text Marketing Language",
+        "Hyper Tool Multi Language"
+      ],
+      correct: 1
+    },
+    {
+      question: "Which language runs in the browser?",
+      options: [
+        "Python",
+        "Java",
+        "C",
+        "JavaScript"
+      ],
+      correct: 3
+    }
+  ];
+
+  let currentQuestion = 0;
+  let score = 0;
+  let answers = [];
+
+  /* ---------------- NAVIGATION ---------------- */
+  function goQuiz() {
+    home.classList.add("hidden");
+    quiz.classList.remove("hidden");
+    loadQuestion();
+  }
+
+  function goResult() {
+    quiz.classList.add("hidden");
+    result.classList.remove("hidden");
+    finalScore.textContent = `${score}/${quizData.length}`;
+  }
+
+  function goHome() {
+    quiz.classList.add("hidden");
+    result.classList.add("hidden");
+    home.classList.remove("hidden");
+    resetQuiz();
+  }
+
+  function resetQuiz() {
+    currentQuestion = 0;
+    score = 0;
+    answers = [];
+  }
+
+  /* ---------------- QUIZ LOGIC ---------------- */
+  function loadQuestion() {
+    const q = quizData[currentQuestion];
+
+    quizHeader.textContent = `HTML · Question ${currentQuestion + 1}/${quizData.length}`;
+    question.textContent = q.question;
+    options.innerHTML = "";
+
+    q.options.forEach((opt, index) => {
+      const div = document.createElement("div");
+      div.className = "option";
+      div.textContent = opt;
+
+      if (answers[currentQuestion] === index) {
+        div.classList.add("active");
+      }
+
+      div.onclick = () => selectOption(index, div);
+      options.appendChild(div);
+    });
+  }
+
+  function selectOption(index, element) {
+    document.querySelectorAll(".option").forEach(o =>
+      o.classList.remove("active")
+    );
+
+    element.classList.add("active");
+    answers[currentQuestion] = index;
+  }
+
+  function nextQuestion() {
+    if (answers[currentQuestion] === undefined) {
+      alert("Please select an option!");
+      return;
+    }
+
+    if (answers[currentQuestion] === quizData[currentQuestion].correct) {
+      score++;
+    }
+
+    if (currentQuestion < quizData.length - 1) {
+      currentQuestion++;
+      loadQuestion();
+    } else {
+      goResult();
+    }
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="file" id="imageInput" accept="image/*">
+<button onclick="saveImage()">Save Image</button>
+<h3>Stored Image:</h3>
+<img id="storedImage" src="" alt="Stored Image">
+
+
+<script>
+    // Function to convert file to Base64 and save to localStorage
+function saveImage() {
+    const fileInput = document.getElementById('imageInput');
+    const file = fileInput.files[0];
+
+    if (file) {
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            // e.target.result contains the Base64 data URL
+            const imageDataUrl = e.target.result;
+
+            try {
+                // Save the data URL to localStorage
+                localStorage.setItem('savedImage', imageDataUrl);
+                alert('Image saved to localStorage!');
+                displayImage();
+            } catch (error) {
+                if (error.name === 'QuotaExceededError') {
+                    alert('Error: LocalStorage quota exceeded. Image might be too large.');
+                } else {
+                    alert('An error occurred while saving the image: ' + error.message);
+                }
+            }
+        };
+
+        reader.onerror = function(error) {
+            console.error('Error reading file: ', error);
+            alert('Error reading file.');
+        };
+
+        // Read the file as a Data URL (Base64 string)
+        reader.readAsDataURL(file);
+    } else {
+        alert('Please select an image file.');
+    }
+}
+
+// Function to retrieve and display the image from localStorage
+function displayImage() {
+    const storedImageData = localStorage.getItem('savedImage');
+    const imageElement = document.getElementById('storedImage');
+
+    if (storedImageData) {
+        // Set the src attribute to the stored Base64 data URL
+        imageElement.src = storedImageData;
+    } else {
+        imageElement.src = ''; // Clear image source if nothing is stored
+    }
+}
+
+// Call displayImage on page load to show any previously saved image
+window.onload = displayImage;
+
+</script>
+</body>
+</html>

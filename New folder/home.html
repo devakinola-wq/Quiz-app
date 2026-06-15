@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./bootstrap/bootstrap.css">
+    <link rel="stylesheet" href="./home.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <title>just thinking</title>
+</head>
+<body>
+
+    
+    <div class="Container">
+        <div class="profile">
+
+        
+<img id="storedImage" src="" alt="Stored Image">
+<p id="username"></p>
+ <p id="idme">ID-1098</p>
+ <div class="icon">
+    <i id="icon" class="fa-regular fa-gem"></i>
+    <h6 id="score">566</h6>
+ </div>
+ 
+</div> 
+<div class="div1">
+    <h2>Test Your Knowledge with Quizes</h2>
+</div>
+
+<h3>Stored Image:</h3>
+
+
+  <div id="alertmsg" class=""></div>
+  <button onclick="openproimage()">set profile picture</button>
+  <label for="">search to mesage</label>
+  <input type="text" name="" id="srchuser">
+   <br>
+  <button onclick="seaRch()">Search </button>
+
+
+   <div class="profilepop" id="profilepop">
+        <button class="btn-close offset-11" onclick="closeprofilepop()"></button>
+        <i class="fa fa-circle-alluser"></i>
+        <h1>Deposit</h1>
+        <input type="file" id="imageInput" accept="image/*"> <br>
+        <button type="button" class="bt" onclick="saveImage()">Save </button>
+    </div>
+</div>
+    
+    <script src="./home.js"></script>
+    <script src="./bootstrap/bootstrap.js"></script>
+</body>
+</html>

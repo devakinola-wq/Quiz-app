@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./bootstrap/bootstrap.css">
+    <title>just thinking</title>
+</head>
+<body>
+     <div class="Container">
+        <header>Registration Form</header>
+        <div id="alertmsg" class=""></div>
+        <form >
+               <div class="input-field">
+                <input type="text" id="fIr" required>
+                <label >Fullname</label>
+            </div>
+               <div class="input-field">
+                <input type="text" id="Use" required>
+                <label >Username</label>
+            </div>
+            <div class="input-field">
+                <input type="email" id="eMail" required>
+                <label >Email</label>
+            </div>
+             <div class="input-field">
+                <input type="password" id="paSS" required>
+                <label>Password</label>
+            </div>
+            <div class="input-field">
+                <input type="password" id="rps" required>
+                <label>Confirm Password</label>
+            </div>
+            <div class="button">
+                <div class="inner"></div>
+                    <button onclick="siGNup()">Register</button>
+            </div>
+        </form>
+        <div class="auth">Don't have an account yet <a href="./signIn.html">Sign In</a></div>
+
+        <script src="./bootstrap/bootstrap.js"></script>
+        <script src="./app.js"></script>
+</body>
+</html>

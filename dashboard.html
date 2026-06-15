@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="./dashboard.css">
+   <link rel="stylesheet" href="./bootstrap/bootstrap.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+</head>
+<body>
+  <!-- DASHBOARD -->
+<div class="container1 " id="dashboard">
+  <div class="header">
+    <div class="profile">
+      <img id="imageElement" src="./download11111.png" />
+      <strong id="username"></strong>
+      <strong id="idme"></strong>
+    </div>
+    <div>💎 <span id="diamonds"></span></div>
+  </div>
+  <div class="banner">
+    <i id="history" class="fa-solid fa-bars" onclick="gohistory()"></i>
+    <i id="logout" class="fa-solid fa-right-from-bracket" onclick="logout()"></i>
+      <h3>Test Your Knowledge</h3>
+      <p>Play quizzes and improve your skills</p>
+      <button onclick="openproimage()">Set Your Profile Picture</button>
+    </div>
+  <h3>Quizzes</h3>
+
+  <div class="card"><strong>HTML Quiz</strong><button class="quiz-btn" onclick="startQuiz('html')">Start</button></div>
+  <div class="card"><strong>CSS Quiz</strong><button class="quiz-btn" onclick="startQuiz('css')">Start</button></div>
+  <div class="card"><strong>JavaScript Quiz</strong><button class="quiz-btn" onclick="startQuiz('js')">Start</button></div>
+  <div class="card"><strong>Python Quiz</strong><button class="quiz-btn" onclick="startQuiz('python')">Start</button></div>
+  <div class="card"><strong>C++ Quiz</strong><button class="quiz-btn" onclick="startQuiz('cpp')">Start</button></div>
+  <div class="card"><strong>PHP Quiz</strong><button class="quiz-btn" onclick="startQuiz('php')">Start</button></div>
+</div>
+
+<!-- QUIZ -->
+<div class="container1 hidden" id="quiz">
+  <h3 id="quizTitle"></h3>
+  <p id="questionText"></p>
+  <div id="options"></div>
+  <button onclick="nextQuestion()">Next</button>
+</div>
+
+<!-- RESULT -->
+<div class="container1 hidden" id="result">
+  <div class="circle" id="scoreCircle"></div>
+  <p class="center" id="resultMsg"></p>
+  <button onclick="goDashboard()">Back to Dashboard</button>
+</div>
+
+ <div class="profilepop" id="profilepop">
+        <button id="close" class="btn-close offset-11" onclick="closeprofilepop()"></button>
+        <i class="fa fa-circle-alluser"></i>
+        <h1>Change Profile Image</h1>
+        <input type="file" id="imageInput" accept="image/*"> <br>
+        <button type="button" class="bt" onclick="saveImage()">Save </button>
+    </div>
+</div>
+<script src="./dashboard.js"></script>
+</body>
+</html>
